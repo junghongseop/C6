@@ -17,6 +17,9 @@
       "version": {
         "up-to-next-major-version": "1.26.2",
       },
+    }, {
+      "kind": "local",
+      "path": "LabcordPacakges",
     },
   ],
   "files": [
@@ -46,6 +49,9 @@
       ],
       "package-product-members": [
         {
+          "product-name": "LabcordDesignSystem",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
           "package": "swift-composable-architecture",
           "product-name": "ComposableArchitecture",
           "build-phase": { "build-phase": "frameworks" },
