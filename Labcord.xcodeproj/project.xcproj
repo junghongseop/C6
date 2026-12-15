@@ -10,6 +10,15 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "remote",
+      "repository": "https://github.com/pointfreeco/swift-composable-architecture",
+      "version": {
+        "up-to-next-major-version": "1.26.2",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "Labcord", "target-membership": [ "Labcord" ] },
     { "kind": "folder", "path": "LabcordTests", "target-membership": [ "LabcordTests" ] },
@@ -34,6 +43,13 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "swift-composable-architecture",
+          "product-name": "ComposableArchitecture",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "LabcordIcon",
