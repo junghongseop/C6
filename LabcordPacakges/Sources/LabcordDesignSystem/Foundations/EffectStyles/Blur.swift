@@ -46,6 +46,8 @@ struct BlurSurface<Mask: View>: ViewModifier {
                     .overlay { tint }
                     .compositingGroup()
                     .mask { mask }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
     }
 }
