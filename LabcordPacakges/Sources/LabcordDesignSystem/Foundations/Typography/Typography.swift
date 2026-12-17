@@ -13,6 +13,10 @@ public struct TypographyStyle: Sendable {
         public let emphasized: TypographyStyle
     }
     
+    public struct RegularVariant: Sendable {
+        public let regular: TypographyStyle
+    }
+    
     enum Weight: Sendable {
         case regular
         case semibold
