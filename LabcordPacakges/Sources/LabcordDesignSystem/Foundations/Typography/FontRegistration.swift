@@ -7,19 +7,16 @@
 
 import CoreText
 import Foundation
+import LabcordShared
 
 public enum FontRegistration {
-    private enum RegistrationError: Error {
-        case fontFileNotFound
-        case registrationFailed(String)
-    }
-    
-    private static let result: Result<Void, RegistrationError> = {
+    private static let registration: Void = {
         guard let fontURL = Bundle.module.url(
             forResource: "PretendardVariable",
             withExtension: "ttf"
         ) else {
-            return .failure(.fontFileNotFound)
+            Log.error("패키지 번들에서 PretendardVariable.ttf 찾기 실패")
+            return
         }
         
         var registrationError: Unmanaged<CFError>?
@@ -29,20 +26,18 @@ public enum FontRegistration {
             &registrationError
         )
         
-        if didRegister { return .success(()) }
-        
-        let message: String
-        if let registrationError{
-            let error = registrationError.takeRetainedValue()
-            message = CFErrorCopyDescription(error) as String
-        } else {
-            message = "CoreText가 오류 상세 정보 반환 실패"
+        if didRegister {
+            Log.debug("Pretendard 등록 성공")
+            return
         }
         
-        return .failure(.registrationFailed(message))
+        let error = registrationError?.takeRetainedValue()
+        let code = error.map { String(CFErrorGetCode($0)) } ?? "unknown"
+        
+        Log.error("Pretendard 등록 실패 (오류 코드 \(code)")
     }()
     
-    public static func register() throws {
-        try result.get()
+    public static func register() {
+        _ = registration
     }
 }
