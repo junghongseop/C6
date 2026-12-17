@@ -11,12 +11,21 @@ let package = Package(
             name: "LabcordDesignSystem",
             targets: ["LabcordDesignSystem"]
         ),
+        .library(
+            name: "LabcordKit",
+            targets: ["LabcordShared"]
+        )
+    ],
+    dependencies: [
+        .package(
+            url: "https://github.com/pointfreeco/swift-composable-architecture",
+            from: "1.26.2"
+        )
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
             name: "LabcordDesignSystem",
+            dependencies: ["LabcordShared"],
             resources: [.process("Resources")]
         ),
         .testTarget(
@@ -26,5 +35,14 @@ let package = Package(
                 .enableUpcomingFeature("ApproachableConcurrency"),
             ],
         ),
+        .target(
+            name: "LabcordShared",
+            dependencies: [
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture")
+            ],
+            swiftSettings: [
+                .enableUpcomingFeature("ApproachableConcurrency")
+            ]
+        )
     ]
 )
