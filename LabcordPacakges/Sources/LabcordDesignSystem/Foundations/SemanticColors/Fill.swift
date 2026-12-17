@@ -12,7 +12,7 @@ public extension SemanticColorToken {
         case primary
         case primaryBrand
         case secondary
-        case teriary
+        case tertiary
         case quaternary
         case light
         case dark
@@ -39,7 +39,7 @@ public extension SemanticColorToken {
                 general: Color(.blackAlpha08),
                 experiment: Color(.whiteAlpha24)
             )
-        case .teriary:
+        case .tertiary:
             SemanticColorToken(
                 general: Color(.blackAlpha12),
                 experiment: Color(.whiteAlpha40)
