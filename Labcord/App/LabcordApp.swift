@@ -6,9 +6,14 @@
 //
 
 import SwiftUI
+import LabcordDesignSystem
 
 @main
 struct LabcordApp: App {
+    init() {
+        FontRegistration.register()
+    }
+    
     var body: some Scene {
         WindowGroup {
             HomeView()
