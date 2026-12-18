@@ -26,7 +26,9 @@ let package = Package(
         .target(
             name: "LabcordDesignSystem",
             dependencies: ["LabcordShared"],
-            resources: [.process("Resources")]
+            exclude: ["Components/Icon/IconGenerator.swift"],
+            resources: [.process("Resources")],
+            plugins: [.plugin(name: "IconGenPlugin")]
         ),
         .testTarget(
             name: "LabcordDesignSystemTests",
@@ -43,6 +45,17 @@ let package = Package(
             swiftSettings: [
                 .enableUpcomingFeature("ApproachableConcurrency")
             ]
+        ),
+        .executableTarget(
+            name: "IconGenerator",
+            path: "Sources/LabcordDesignSystem/Components/Icon",
+            exclude: ["Icon.swift"],
+            sources: ["IconGenerator.swift"]
+        ),
+        .plugin(
+            name: "IconGenPlugin",
+            capability: .buildTool(),
+            dependencies: ["IconGenerator"]
         )
     ]
 )
