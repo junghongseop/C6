@@ -54,7 +54,7 @@ public enum Checkbox {
 }
 
 public extension ToggleStyle where Self == CheckboxStyle {
-    static var checkboc: Checkbox.Styles {
+    static var checkbox: Checkbox.Styles {
         Checkbox.Styles()
     }
 }
@@ -66,12 +66,12 @@ public extension ToggleStyle where Self == CheckboxStyle {
     
     HStack(spacing: 10) {
         Toggle("", isOn: $small)
-            .toggleStyle(.checkboc.small)
+            .toggleStyle(.checkbox.small)
         
         Toggle("", isOn: $medium)
-            .toggleStyle(.checkboc.medium)
+            .toggleStyle(.checkbox.medium)
         
         Toggle("", isOn: $large)
-            .toggleStyle(.checkboc.large)
+            .toggleStyle(.checkbox.large)
     }
 }
