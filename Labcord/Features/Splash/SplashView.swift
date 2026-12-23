@@ -6,10 +6,18 @@
 //
 
 import SwiftUI
+import LabcordDesignSystem
 
 struct SplashView: View {
     var body: some View {
-        Text("Splash")
+        ZStack {
+            Color.semantic(.fill(.primaryBrand), mode: .general)
+            
+            Image(.splashLogo)
+                .resizable()
+                .frame(width: 122.46, height: 120)
+        }
+        .ignoresSafeArea()
     }
 }
 
