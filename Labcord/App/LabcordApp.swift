@@ -10,13 +10,30 @@ import LabcordDesignSystem
 
 @main
 struct LabcordApp: App {
+    @State private var isSplashActive = true
+    
     init() {
         FontRegistration.register()
     }
     
     var body: some Scene {
         WindowGroup {
-            HomeView()
+            ZStack {
+                HomeView()
+
+                if isSplashActive {
+                    SplashView()
+                        .transition(.opacity)
+                        .zIndex(1)
+                        .onAppear {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                                withAnimation {
+                                    self.isSplashActive = false
+                                }
+                            }
+                        }
+                }
+            }
         }
     }
 }
