@@ -1,0 +1,32 @@
+//
+//  SwiftUIView.swift
+//  labcord-package-swift
+//
+//  Created by 정홍섭 on 12/25/26.
+//
+
+import SwiftUI
+
+struct iOSButtonSurface: ViewModifier {
+    @Environment(\.semanticColorMode) private var mode
+
+    let settings: iOSButtonConfiguration
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        let label = content
+            .foregroundStyle(Color.semantic(settings.foreground, mode: mode))
+
+        if let background = settings.background {
+            label
+                .background(
+                    Color.semantic(background, mode: mode),
+                    in: Capsule()
+                )
+                .contentShape(Capsule())
+        } else {
+            label
+                .contentShape(Rectangle())
+        }
+    }
+}
