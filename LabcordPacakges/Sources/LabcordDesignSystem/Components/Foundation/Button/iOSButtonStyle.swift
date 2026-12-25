@@ -18,6 +18,7 @@ public struct iOSButton: View {
     public init(
         size: iOSButtonSize,
         appearance: iOSButtonAppearance = .filled,
+        tone: iOSButtonTone = .default,
         state: iOSButtonState = .default,
         width: CGFloat? = nil,
         label: String,
@@ -27,7 +28,8 @@ public struct iOSButton: View {
         self.size = size
         self.settings = iOSButtonConfiguration(
             appearance: appearance,
-            state: state
+            state: state,
+            tone: tone
         )
         self.width = width
         self.label = label
@@ -73,41 +75,51 @@ public struct iOSButton: View {
 private struct TextButtonPreview: View {
     let size: iOSButtonSize
 
+    private let rows: [(title: String, state: iOSButtonState, icon: IconStyle?)] = [
+        ("텍스트", .default, nil),
+        ("아이콘 + 텍스트", .default, .plus),
+        ("Disabled", .disabled, .plus),
+        ("Loading", .loading, .plus)
+    ]
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            ForEach(iOSButtonAppearance.allCases, id: \.self) { appearance in
-                VStack(alignment: .leading, spacing: 8) {
+        ScrollView([.horizontal, .vertical]) {
+            Grid(horizontalSpacing: 16, verticalSpacing: 12) {
+                GridRow {
+                    Text("상태")
+                    Text("Default")
+                    Text("Destructive")
+                }
+                .font(.caption.bold())
+
+                ForEach(iOSButtonAppearance.allCases, id: \.self) { appearance in
                     Text(appearance.rawValue)
-                        .font(.caption)
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .gridCellColumns(3)
 
-                    HStack(spacing: 3) {
-                        iOSButton(
-                            size: size,
-                            appearance: appearance,
-                            label: "버튼",
-                            leadingIcon: .plus
-                        ) {}
-                        
-                        iOSButton(
-                            size: size,
-                            appearance: appearance,
-                            state: .disabled,
-                            label: "버튼",
-                            leadingIcon: .plus
-                        ) {}
+                    ForEach(rows, id: \.title) { row in
+                        GridRow {
+                            Text(row.title)
+                                .font(.caption)
+                                .gridColumnAlignment(.leading)
 
-                        iOSButton(
-                            size: size,
-                            appearance: appearance,
-                            state: .loading,
-                            label: "버튼",
-                            leadingIcon: .plus
-                        ) {}
+                            ForEach([iOSButtonTone.default, .destructive], id: \.self) { tone in
+                                iOSButton(
+                                    size: size,
+                                    appearance: appearance,
+                                    tone: tone,
+                                    state: row.state,
+                                    label: "버튼",
+                                    leadingIcon: row.icon
+                                ) {}
+                            }
+                        }
                     }
                 }
             }
+            .padding()
         }
-        .padding()
     }
 }
 

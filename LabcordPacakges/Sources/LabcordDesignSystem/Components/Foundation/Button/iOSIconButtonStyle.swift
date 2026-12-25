@@ -20,6 +20,7 @@ public struct iOSIconButton: View {
         size: iOSButtonSize,
         appearance: iOSButtonAppearance = .filled,
         state: iOSButtonState = .default,
+        tone: iOSButtonTone = .default,
         width: CGFloat? = nil,
         iconName: IconStyle,
         action: @escaping () -> Void
@@ -27,7 +28,8 @@ public struct iOSIconButton: View {
         self.size = size
         self.settings = iOSButtonConfiguration(
             appearance: appearance,
-            state: state
+            state: state,
+            tone: tone
         )
         self.width = width
         self.iconName = iconName
@@ -56,37 +58,49 @@ public struct iOSIconButton: View {
 private struct IconButtonPreview: View {
     let size: iOSButtonSize
 
+    private let rows: [(title: String, state: iOSButtonState)] = [
+        ("Default", .default),
+        ("Disabled", .disabled),
+        ("Loading", .loading)
+    ]
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            ForEach(iOSButtonAppearance.allCases, id: \.self) { appearance in
-                HStack(spacing: 16) {
+        ScrollView([.horizontal, .vertical]) {
+            Grid(horizontalSpacing: 16, verticalSpacing: 12) {
+                GridRow {
+                    Text("상태")
+                    Text("Default")
+                    Text("Destructive")
+                }
+                .font(.caption.bold())
+
+                ForEach(iOSButtonAppearance.allCases, id: \.self) { appearance in
                     Text(appearance.rawValue)
-                        .font(.caption)
-                        .frame(width: 72, alignment: .leading)
+                        .font(.headline)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .gridCellColumns(3)
 
-                    iOSIconButton(
-                        size: size,
-                        appearance: appearance,
-                        iconName: .caretLeft
-                    ) {}
-                    
-                    iOSIconButton(
-                        size: size,
-                        appearance: appearance,
-                        state: .disabled,
-                        iconName: .caretLeft
-                    ) {}
+                    ForEach(rows, id: \.title) { row in
+                        GridRow {
+                            Text(row.title)
+                                .font(.caption)
+                                .gridColumnAlignment(.leading)
 
-                    iOSIconButton(
-                        size: size,
-                        appearance: appearance,
-                        state: .loading,
-                        iconName: .caretLeft
-                    ) {}
+                            ForEach([iOSButtonTone.default, .destructive], id: \.self) { tone in
+                                iOSIconButton(
+                                    size: size,
+                                    appearance: appearance,
+                                    state: row.state,
+                                    tone: tone,
+                                    iconName: .caretLeft
+                                ) {}
+                            }
+                        }
+                    }
                 }
             }
+            .padding()
         }
-        .padding()
     }
 }
 

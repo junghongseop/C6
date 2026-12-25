@@ -140,39 +140,49 @@ public enum iOSButtonTone {
 struct iOSButtonConfiguration {
     let appearance: iOSButtonAppearance
     let state: iOSButtonState
-    let tone: iOSButtonTone = .default
+    let tone: iOSButtonTone
     
     var background: SemanticColorToken? {
-        if state == .disabled {
-            return .actionDisabled(.background)
-        }
-        
-        switch appearance {
-        case .filled:
-            return .actionPrimary(.background)
-        case .tinted:
-            return .actionSecondary(.background)
-        case .neutral:
-            return .fill(.secondary)
-        case .plain, .accent:
-            return nil
-        }
+        colors.background
     }
     
     var foreground: SemanticColorToken {
+        colors.foreground
+    }
+    
+    private var colors: (
+        background: SemanticColorToken?,
+        foreground: SemanticColorToken
+    ) {
         if state == .disabled {
-            return .actionDisabled(.foreground)
+            return (
+                .actionDisabled(.background),
+                .actionDisabled(.foreground)
+            )
         }
         
-        switch appearance {
-        case .filled:
-            return .label(.inverse)
-        case .tinted:
-            return .actionSecondary(.foreground)
-        case .neutral, .plain:
-            return .label(.secondary)
-        case .accent:
-            return .label(.brand)
+        switch(tone, appearance) {
+        case (.default, .filled):
+            return (.actionPrimary(.background), .label(.inverse))
+        case (.default, .tinted):
+            return (.actionSecondary(.background), .actionSecondary(.foreground))
+        case (.default, .neutral):
+            return (.fill(.secondary), .label(.secondary))
+        case (.default, .plain):
+            return (nil, .label(.secondary))
+        case (.default, .accent):
+            return (nil, .label(.brand))
+            
+        case (.destructive, .filled):
+            return (.actionDestructive(.background), .actionDestructive(.foreground))
+        case (.destructive, .tinted):
+            return (.actionDestructive(.subtleBackground), .actionDestructive(.subtleForeground))
+        case (.destructive, .neutral):
+            return (.actionDestructive(.subtleBackground), .actionDestructive(.subtleForeground))
+        case (.destructive, .plain):
+            return (nil, .actionDestructive(.subtleForeground))
+        case (.destructive, .accent):
+            return (nil, .actionDestructive(.subtleForeground))
         }
     }
 }
