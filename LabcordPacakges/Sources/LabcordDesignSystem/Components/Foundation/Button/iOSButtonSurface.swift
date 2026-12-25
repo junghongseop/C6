@@ -30,3 +30,22 @@ struct iOSButtonSurface: ViewModifier {
         }
     }
 }
+
+private struct InactiveButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+    }
+}
+
+extension Button {
+    @MainActor
+    @ViewBuilder
+    func iOSButtonInteraction(state: iOSButtonState) -> some View {
+        if state == .default {
+            self.buttonStyle(.plain)
+        } else {
+            self.buttonStyle(InactiveButtonStyle())
+                .disabled(true)
+        }
+    }
+}

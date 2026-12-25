@@ -75,6 +75,14 @@ public enum iOSButtonSize {
         }
     }
     
+    var loadingSize: LoadingIndicator.Size {
+        switch self {
+        case .small: .small
+        case .medium: .medium
+        case .large, .xLarge: .large
+        }
+    }
+    
     var iconButton: iOSButtonMetrics {
         switch self {
         case .small:
@@ -131,10 +139,14 @@ public enum iOSButtonTone {
 
 struct iOSButtonConfiguration {
     let appearance: iOSButtonAppearance
-    let state: iOSButtonState = .default
+    let state: iOSButtonState
     let tone: iOSButtonTone = .default
     
     var background: SemanticColorToken? {
+        if state == .disabled {
+            return .actionDisabled(.background)
+        }
+        
         switch appearance {
         case .filled:
             return .actionPrimary(.background)
@@ -148,6 +160,10 @@ struct iOSButtonConfiguration {
     }
     
     var foreground: SemanticColorToken {
+        if state == .disabled {
+            return .actionDisabled(.foreground)
+        }
+        
         switch appearance {
         case .filled:
             return .label(.inverse)

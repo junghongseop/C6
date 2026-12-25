@@ -18,13 +18,17 @@ public struct iOSButton: View {
     public init(
         size: iOSButtonSize,
         appearance: iOSButtonAppearance = .filled,
+        state: iOSButtonState = .default,
         width: CGFloat? = nil,
         label: String,
         leadingIcon: IconStyle? = nil,
         action: @escaping () -> Void
     ) {
         self.size = size
-        self.settings = iOSButtonConfiguration(appearance: appearance)
+        self.settings = iOSButtonConfiguration(
+            appearance: appearance,
+            state: state
+        )
         self.width = width
         self.label = label
         self.leadingIcon = leadingIcon
@@ -35,16 +39,26 @@ public struct iOSButton: View {
         let metrics = size.textButton
 
         return Button(action: action) {
-            HStack(spacing: size.leadingIconSpacing) {
-                if let leadingIcon {
-                    Icon(leadingIcon(
-                        size: metrics.iconSize,
+            Group {
+                if settings.state == .loading {
+                    LoadingIndicator(
+                        size.loadingSize,
                         color: settings.foreground
-                    ))
+                    )
+                } else {
+                    HStack(spacing: size.leadingIconSpacing) {
+                        if let leadingIcon {
+                            Icon(leadingIcon(
+                                size: metrics.iconSize,
+                                color: settings.foreground
+                            ))
+                        }
+                        
+                        Text(label)
+                            .typography(size.textTypography)
+                    }
                 }
-
-                Text(label)
-                    .typography(size.textTypography)
+                    
             }
             .padding(.horizontal, metrics.horizontalPadding)
             .padding(.vertical, metrics.verticalPadding)
@@ -52,31 +66,63 @@ public struct iOSButton: View {
             .frame(width: width)
             .modifier(iOSButtonSurface(settings: settings))
         }
-        .buttonStyle(.plain)
+        .iOSButtonInteraction(state: settings.state)
+    }
+}
+
+private struct TextButtonPreview: View {
+    let size: iOSButtonSize
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            ForEach(iOSButtonAppearance.allCases, id: \.self) { appearance in
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(appearance.rawValue)
+                        .font(.caption)
+
+                    HStack(spacing: 3) {
+                        iOSButton(
+                            size: size,
+                            appearance: appearance,
+                            label: "버튼",
+                            leadingIcon: .plus
+                        ) {}
+                        
+                        iOSButton(
+                            size: size,
+                            appearance: appearance,
+                            state: .disabled,
+                            label: "버튼",
+                            leadingIcon: .plus
+                        ) {}
+
+                        iOSButton(
+                            size: size,
+                            appearance: appearance,
+                            state: .loading,
+                            label: "버튼",
+                            leadingIcon: .plus
+                        ) {}
+                    }
+                }
+            }
+        }
+        .padding()
     }
 }
 
 #Preview("텍스트 버튼 · Small") {
-    VStack(alignment: .leading, spacing: 16) {
-        ForEach(iOSButtonAppearance.allCases, id: \.self) { appearance in
-            HStack(spacing: 16) {
-                Text(appearance.rawValue)
-                    .frame(width: 72, alignment: .leading)
+    TextButtonPreview(size: .small)
+}
 
-                iOSButton(
-                    size: .small,
-                    appearance: appearance,
-                    label: "버튼"
-                ) {}
+#Preview("텍스트 버튼 · Medium") {
+    TextButtonPreview(size: .medium)
+}
 
-                iOSButton(
-                    size: .small,
-                    appearance: appearance,
-                    label: "버튼",
-                    leadingIcon: .plus
-                ) {}
-            }
-        }
-    }
-    .padding()
+#Preview("텍스트 버튼 · Large") {
+    TextButtonPreview(size: .large)
+}
+
+#Preview("텍스트 버튼 · XLarge") {
+    TextButtonPreview(size: .xLarge)
 }

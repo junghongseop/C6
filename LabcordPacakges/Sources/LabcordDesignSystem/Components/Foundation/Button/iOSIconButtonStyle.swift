@@ -19,12 +19,16 @@ public struct iOSIconButton: View {
     public init(
         size: iOSButtonSize,
         appearance: iOSButtonAppearance = .filled,
+        state: iOSButtonState = .default,
         width: CGFloat? = nil,
         iconName: IconStyle,
         action: @escaping () -> Void
     ) {
         self.size = size
-        self.settings = iOSButtonConfiguration(appearance: appearance)
+        self.settings = iOSButtonConfiguration(
+            appearance: appearance,
+            state: state
+        )
         self.width = width
         self.iconName = iconName
         self.action = action
@@ -32,9 +36,10 @@ public struct iOSIconButton: View {
 
     public var body: some View {
         let metrics = size.iconButton
+        let icon: IconStyle = settings.state == .loading ? .dotsThreeOutline : iconName
 
         return Button(action: action) {
-            Icon(iconName(
+            Icon(icon(
                 size: metrics.iconSize,
                 color: settings.foreground
             ))
@@ -44,42 +49,59 @@ public struct iOSIconButton: View {
             )
             .modifier(iOSButtonSurface(settings: settings))
         }
-        .buttonStyle(.plain)
+        .iOSButtonInteraction(state: settings.state)
     }
 }
 
-#Preview("아이콘 버튼 · Appearance와 크기 비교") {
-    VStack(alignment: .leading, spacing: 16) {
-        ForEach(iOSButtonAppearance.allCases, id: \.self) { appearance in
-            HStack(spacing: 12) {
-                Text(appearance.rawValue)
-                    .frame(width: 72, alignment: .leading)
+private struct IconButtonPreview: View {
+    let size: iOSButtonSize
 
-                iOSIconButton(
-                    size: .small,
-                    appearance: appearance,
-                    iconName: .caretLeft
-                ) {}
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            ForEach(iOSButtonAppearance.allCases, id: \.self) { appearance in
+                HStack(spacing: 16) {
+                    Text(appearance.rawValue)
+                        .font(.caption)
+                        .frame(width: 72, alignment: .leading)
 
-                iOSIconButton(
-                    size: .medium,
-                    appearance: appearance,
-                    iconName: .caretLeft
-                ) {}
+                    iOSIconButton(
+                        size: size,
+                        appearance: appearance,
+                        iconName: .caretLeft
+                    ) {}
+                    
+                    iOSIconButton(
+                        size: size,
+                        appearance: appearance,
+                        state: .disabled,
+                        iconName: .caretLeft
+                    ) {}
 
-                iOSIconButton(
-                    size: .large,
-                    appearance: appearance,
-                    iconName: .caretLeft
-                ) {}
-
-                iOSIconButton(
-                    size: .xLarge,
-                    appearance: appearance,
-                    iconName: .caretLeft
-                ) {}
+                    iOSIconButton(
+                        size: size,
+                        appearance: appearance,
+                        state: .loading,
+                        iconName: .caretLeft
+                    ) {}
+                }
             }
         }
+        .padding()
     }
-    .padding()
+}
+
+#Preview("아이콘 버튼 · Small") {
+    IconButtonPreview(size: .small)
+}
+
+#Preview("아이콘 버튼 · Medium") {
+    IconButtonPreview(size: .medium)
+}
+
+#Preview("아이콘 버튼 · Large") {
+    IconButtonPreview(size: .large)
+}
+
+#Preview("아이콘 버튼 · XLarge") {
+    IconButtonPreview(size: .xLarge)
 }
