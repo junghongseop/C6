@@ -65,7 +65,8 @@ public struct iOSButton: View {
             .padding(.horizontal, metrics.horizontalPadding)
             .padding(.vertical, metrics.verticalPadding)
             .frame(minHeight: metrics.defaultHeight)
-            .frame(width: width)
+            .frame(width: width == .infinity ? nil : width)
+            .frame(maxWidth: width == .infinity ? .infinity : nil)
             .modifier(iOSButtonSurface(settings: settings))
         }
         .iOSButtonInteraction(state: settings.state)
