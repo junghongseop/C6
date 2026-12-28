@@ -19,7 +19,7 @@ struct LabcordApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack {
-                HomeView()
+                OnboardingView()
 
                 if isSplashActive {
                     SplashView()
