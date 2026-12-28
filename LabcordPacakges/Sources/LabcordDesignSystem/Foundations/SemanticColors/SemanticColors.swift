@@ -34,3 +34,21 @@ public extension Color {
         }
     }
 }
+
+public struct SemanticColorStyle: ShapeStyle {
+    let token: SemanticColorToken
+    let mode: SemanticColorMode?
+    
+    public func resolve(in environment: EnvironmentValues) -> Color {
+        Color.semantic(token, mode: mode ?? environment.semanticColorMode)
+    }
+}
+
+public extension ShapeStyle where Self == SemanticColorStyle {
+    static func semantic(
+        _ token: SemanticColorToken,
+        mode: SemanticColorMode? = nil
+    ) -> Self {
+        Self(token: token, mode: mode)
+    }
+}
