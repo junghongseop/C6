@@ -10,10 +10,8 @@ import SwiftUI
 import LabcordDesignSystem
 
 struct OnboardingView: View {
-    @State private var store = Store(initialState: OnboardingFeature.State()) {
-        OnboardingFeature()
-    }
-
+    let store: StoreOf<OnboardingFeature>
+    
     private var step: OnboardingStep { store.step }
 
     var body: some View {
@@ -22,9 +20,9 @@ struct OnboardingView: View {
             .background {
                 VStack(spacing: 3) {
                     if step == .record {
-                        SkipNavigation().hidden()
+                        SkipNavigation(onSkip: {}).hidden()
                     } else {
-                        SkipNavigation()
+                        SkipNavigation(onSkip: { store.send(.skipButtonTapped) })
                     }
 
                     VStack(alignment: .leading, spacing: step == .gesture ? 26 : Spacing.x24) {
@@ -49,19 +47,17 @@ struct OnboardingView: View {
             .overlay(alignment: .bottom) {
                 OnboardingFooter(
                     step: step,
-                    onNext: {
-                        guard step.next != nil else { return }
-                        store.send(.nextButtonTapped)
-                    },
-                    onPrev: {
-                        guard step.previous != nil else { return }
-                        store.send(.previousButtonTapped)
-                    }
+                    onNext: { store.send(.nextButtonTapped) },
+                    onPrev: { store.send(.previousButtonTapped) }
                 )
             }
     }
 }
 
 #Preview {
-    OnboardingView()
+    OnboardingView(
+        store: Store(initialState: OnboardingFeature.State()) {
+            OnboardingFeature()
+        }
+    )
 }
