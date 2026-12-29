@@ -17,18 +17,30 @@ nonisolated struct OnboardingFeature {
     enum Action {
         case nextButtonTapped
         case previousButtonTapped
+        case skipButtonTapped
+        case finished
     }
     
     var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
             case .nextButtonTapped:
+                if state.step == .record {
+                    return .send(.finished)
+                }
+
                 guard let next = state.step.next else { return .none }
                 state.step = next
                 
             case .previousButtonTapped:
                 guard let previous = state.step.previous else { return .none }
                 state.step = previous
+                
+            case .skipButtonTapped:
+                return .send(.finished)
+                
+            case .finished:
+                return .none
             }
             
             return .none
