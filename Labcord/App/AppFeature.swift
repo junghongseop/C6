@@ -16,10 +16,15 @@ nonisolated struct AppFeature {
     
     @ObservableState
     struct State: Equatable {
+        @Shared(.appStorage("hasCompletedOnboarding"))
+        var hasCompletedOnboarding = false
+        
         var path = StackState<Path.State>()
         
         init() {
-            path.append(.onboarding(OnboardingFeature.State()))
+            if !hasCompletedOnboarding {
+                path.append(.onboarding(OnboardingFeature.State()))
+            }
         }
     }
     
@@ -32,6 +37,8 @@ nonisolated struct AppFeature {
         Reduce { state, action in
             switch action {
             case let .path(.element(id: id, action: .onboarding(.finished))):
+                guard state.path.ids.last == id else { return .none }
+                state.$hasCompletedOnboarding.withLock { $0 = true }
                 return .send(.returnHome(id))
                 
             case let .returnHome(id):
