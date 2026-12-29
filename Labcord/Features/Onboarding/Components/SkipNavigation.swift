@@ -9,6 +9,8 @@ import SwiftUI
 import LabcordDesignSystem
 
 struct SkipNavigation: View {
+    let onSkip: () -> Void
+
     var body: some View {
         HStack {
             Spacer()
@@ -17,10 +19,9 @@ struct SkipNavigation: View {
                 size: .medium,
                 appearance: .accent,
                 width: 87,
-                label: "건너뛰기"
-            ) {
-                
-            }
+                label: "건너뛰기",
+                action: onSkip
+            )
         }
         .frame(maxWidth: .infinity)
         .padding(16)
@@ -32,6 +33,6 @@ struct SkipNavigation: View {
     ZStack {
         Color(.clear)
 
-        SkipNavigation()
+        SkipNavigation(onSkip: {})
     }
 }
