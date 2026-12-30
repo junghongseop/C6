@@ -23,6 +23,12 @@ struct iOSButtonSurface: ViewModifier {
                     Color.semantic(background, mode: mode),
                     in: Capsule()
                 )
+                .background {
+                    if settings.appearance == .neutral && settings.state != .disabled {
+                        Capsule()
+                            .fill(.regularMaterial)
+                    }
+                }
                 .contentShape(Capsule())
         } else {
             label
