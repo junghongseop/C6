@@ -26,8 +26,8 @@ struct LabcordApp: App {
                         .transition(.opacity)
                         .zIndex(1)
                         .onAppear {
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                                withAnimation {
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+                                withAnimation(.easeOut(duration: 0.6)) {
                                     self.isSplashActive = false
                                 }
                             }
