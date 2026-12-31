@@ -17,12 +17,15 @@ struct AppView: View {
         @Bindable var store = store
         
         NavigationStack(path: $store.scope(\.path, action: \.path)) {
-            HomeView()
+            HomeView(store: store.scope(state: \.home, action: \.home))
         } destination: { store in
             switch store.case {
             case .onboarding(let store):
                 OnboardingView(store: store)
                     .navigationBarBackButtonHidden()
+                
+            case .gestureGuide:
+                GestureGuideView()
             }
         }
     }

@@ -12,12 +12,15 @@ nonisolated struct AppFeature {
     @Reducer
     enum Path {
         case onboarding(OnboardingFeature)
+        case gestureGuide
     }
     
     @ObservableState
     struct State: Equatable {
         @Shared(.appStorage("hasCompletedOnboarding"))
         var hasCompletedOnboarding = false
+        
+        var home = HomeFeature.State()
         
         var path = StackState<Path.State>()
         
@@ -31,9 +34,14 @@ nonisolated struct AppFeature {
     enum Action {
         case path(StackActionOf<Path>)
         case returnHome(StackElementID)
+        case home(HomeFeature.Action)
     }
     
     var body: some Reducer<State, Action> {
+        Scope(state: \.home, action: \.home) {
+            HomeFeature()
+        }
+        
         Reduce { state, action in
             switch action {
             case let .path(.element(id: id, action: .onboarding(.finished))):
@@ -46,7 +54,12 @@ nonisolated struct AppFeature {
                 state.path.removeAll()
                 return .none
                 
-            case .path:
+            case .home(.openGuideTapped):
+                guard state.path.isEmpty else { return .none }
+                state.path.append(.gestureGuide)
+                return .none
+                
+            case .path, .home:
                 return .none
             }
         }
