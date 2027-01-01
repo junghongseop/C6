@@ -26,6 +26,10 @@ struct AppView: View {
                 
             case .gestureGuide:
                 GestureGuideView()
+                
+            case .experimentRegistration:
+                ExperimentRegistrationView()
+                    .navigationBarBackButtonHidden()
             }
         }
     }

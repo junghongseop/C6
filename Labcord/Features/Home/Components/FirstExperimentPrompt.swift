@@ -32,7 +32,11 @@ struct FirstExperimentPrompt: View {
                         .foregroundStyle(.semantic(.label(.secondary), mode: .general))
                 }
                 
-                iOSButton(size: .large, width: 246, label: "실험 등록하기", action: {})
+                iOSButton(
+                    size: .large,
+                    width: 246,
+                    label: "실험 등록하기",
+                    action: { store.send(.registerExperimentTapped) })
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             

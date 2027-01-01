@@ -13,6 +13,7 @@ nonisolated struct AppFeature {
     enum Path {
         case onboarding(OnboardingFeature)
         case gestureGuide
+        case experimentRegistration
     }
     
     @ObservableState
@@ -57,6 +58,11 @@ nonisolated struct AppFeature {
             case .home(.openGuideTapped):
                 guard state.path.isEmpty else { return .none }
                 state.path.append(.gestureGuide)
+                return .none
+                
+            case .home(.delegate(.openExperimentRegistration)):
+                guard state.path.isEmpty else { return .none }
+                state.path.append(.experimentRegistration)
                 return .none
                 
             case .path, .home:
